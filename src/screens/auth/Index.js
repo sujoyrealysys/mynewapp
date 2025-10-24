@@ -7,7 +7,7 @@ const Indexscreen = () => {
   const navigation = useNavigation();
   return (
     <View style={styles.container}>
-      <View style={{backgroundColor:'yellow', margin:50, padding:20}}><Text style={styles.header}>ONLINE DOCTOR IS{'\n'}ALWAYS WITH YOU</Text></View>
+      <Text style={styles.header}>ONLINE DOCTOR IS{'\n'}ALWAYS WITH YOU</Text>
       <View style={styles.imageContainer}>
         <Image
           source={require('../../assets/logo.png')} 
@@ -43,6 +43,8 @@ const styles = StyleSheet.create({
     fontSize: 25,
     textAlign: 'center',
     fontWeight: '600',
+    margin:50, 
+    padding:20,
   //  marginTop: 50,
   },
   imageContainer: {

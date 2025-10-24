@@ -1,56 +1,36 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet, 
-} from 'react-native';
+import { View,Text,TextInput,TouchableOpacity,StyleSheet, } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import CheckBox from '@react-native-community/checkbox';
 const SigninScreen = () => {
-  const navigation = useNavigation();
-
-  // ✅ State hooks for inputs
+  const navigation = useNavigation(); 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(false);
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Sign In</Text>
+     <View ><Text style={styles.title}>Sign In</Text></View>
 
-      <TextInput
-        style={styles.input}
-        placeholder="E-mail"
-        value={email}
-        onChangeText={setEmail}
-      />
+      <TextInput style={styles.input} placeholder="E-mail" value={email} onChangeText={setEmail} />
+      <TextInput style={styles.input} placeholder="Password" secureTextEntry value={password} onChangeText={setPassword} />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
-
-      <View style={styles.row}>
+      <View style={styles.row}> 
         <View style={styles.rememberRow}>
-          <CheckBox
-            value={remember}
-            onValueChange={setRemember}
-          />
+          <CheckBox value={remember} onValueChange={setRemember} style={{ transform: [{ scaleX: 1.2 }, { scaleY: 1.2 }] }}/>
           <Text style={styles.rememberText}>Remember</Text>
         </View>
-        <Text style={styles.forgot}>Forget Password?</Text>
+        <TouchableOpacity onPress={() => navigation.navigate('Forget')}>
+          <Text style={styles.forgot}>Forget Password?</Text>  
+        </TouchableOpacity>
+       
       </View>
 
       <TouchableOpacity style={styles.signInButton}>
         <Text style={styles.signInText}>SIGN IN</Text>
       </TouchableOpacity>
 
-      <Text style={styles.orText}>Or</Text>
+      {/* <Text style={styles.orText}>Or</Text>
 
       <View style={styles.row}>
         <TouchableOpacity style={styles.smallButton}>
@@ -59,11 +39,11 @@ const SigninScreen = () => {
         <TouchableOpacity style={styles.smallButton}>
           <Text style={styles.smallButtonText}>LOREM</Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
 
       <View style={styles.footerRow}>
         <Text>Don't have Account?</Text>
-        <TouchableOpacity onPress={() => navigation.navigate('SignupScreen')}>
+        <TouchableOpacity onPress={() => navigation.navigate('Signup')}>
           <Text style={styles.linkText}> Create Account</Text>
         </TouchableOpacity>
       </View>
@@ -77,46 +57,53 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 30,
-    justifyContent: 'center',
-    backgroundColor: '#fff',
+    justifyContent: 'flex-start',
+    paddingTop: 80, 
+    backgroundColor: '#fff',  
   },
   title: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#3366FF',
-    marginBottom: 40,
+    color: '#3d69ebff',
+    marginBottom: 150,
+    
   },
   input: {
     borderWidth: 1,
-    borderColor: '#A0A0A0',
+    borderColor: '#3d69ebff',
     borderRadius: 25,
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    marginBottom: 20,
+    paddingHorizontal: 18,
+    paddingVertical: 15,
+    marginBottom: 30,
   },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: 30,
   },
   rememberRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    
   },
   rememberText: {
     marginLeft: 5,
-    color: '#333',
+    color: '#070707ff',
+    fontSize: 18,
+    fontWeight: 'bold',
   },
   forgot: {
-    color: '#888',
-    fontSize: 14,
+    color: '#615e5eff',
+    fontSize: 16,
   },
   signInButton: {
-    backgroundColor: '#FF4C8B',
+    backgroundColor: '#FE5691',
     borderRadius: 25,
     paddingVertical: 15,
     marginVertical: 25,
     alignItems: 'center',
+    marginTop: 60,
   },
   signInText: {
     color: '#fff',
@@ -143,10 +130,11 @@ const styles = StyleSheet.create({
   footerRow: {
     flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 25,
+    marginTop: 25, 
   },
   linkText: {
     color: '#007BFF',
     fontWeight: 'bold',
+    fontSize: 16, 
   },
 });
