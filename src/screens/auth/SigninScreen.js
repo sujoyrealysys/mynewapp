@@ -20,8 +20,8 @@ const SigninScreen = () => {
           <CheckBox value={remember} onValueChange={setRemember} style={{ transform: [{ scaleX: 1.2 }, { scaleY: 1.2 }] }}/>
           <Text style={styles.rememberText}>Remember</Text>
         </View>
-        <TouchableOpacity onPress={() => navigation.navigate('Forget')}>
-          <Text style={styles.forgot}>Forget Password?</Text>  
+        <TouchableOpacity onPress={() => navigation.navigate('Forgot')}>
+          <Text style={styles.forgot}>Forgot Password?</Text>  
         </TouchableOpacity>
        
       </View>
