@@ -7,9 +7,7 @@ const Tab = createBottomTabNavigator();
 
 export default function AppNavigator() {
   return (
-    <Tab.Navigator
-    
-    >
+    <Tab.Navigator>
       <Tab.Screen name="Home" component={HomeScreen} /> 
     </Tab.Navigator>
   );

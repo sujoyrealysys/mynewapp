@@ -14,19 +14,14 @@ const RootNavigation = () => {
   } */
 
   return (
-    <Drawer.Navigator
-      initialRouteName="MainScreen"
+    <Drawer.Navigator  initialRouteName="MainScreen"
       screenOptions={{
-        drawerStyle: { width: '100%' },
-        swipeEnabled: false, // 🚫 disables drawer swipe gesture
+        headerShown: true,          // show or hide top bar
+        drawerType: 'front',        // 'front' | 'back' | 'slide'
+        swipeEdgeWidth: 80,         // how far from edge user must swipe
       }}
-      drawerContent={props => <CustomDrawer {...props} />}
     >
-      <Drawer.Screen
-        name="MainScreen"
-        component={Mainstacknavigation}
-        options={{ headerShown: false }}
-      />
+      <Drawer.Screen  name="MainScreen"  component={Mainstacknavigation} options={{ headerShown: true }} />
     </Drawer.Navigator>
   );
 };
