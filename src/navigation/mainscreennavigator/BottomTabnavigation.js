@@ -3,6 +3,9 @@ import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'; 
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import HomeScreen from '../../screens/main/HomeScreen';
+import DashboardScreen from '../../screens/main/DashboardScreen';
+import ProfileScreen from '../../screens/main/ProfileScreen';
+import CartScreen from '../../screens/main/CartScreen';
 
 const Tab = createBottomTabNavigator();
 
@@ -10,25 +13,31 @@ export default function BottomTabnavigation() {
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
-        tabBarActiveTintColor: 'rgba(33, 107, 243, 1)',
-        tabBarInactiveTintColor: '#757575',  
+        tabBarActiveTintColor: '#FE5691',
+        tabBarInactiveTintColor: '#3d69ebff',  
         tabBarIcon: ({ color, size }) => {
           let iconName;  
-          if (route.name === 'Home') {
-            iconName = 'home';
-          } else if (route.name === 'Product') {
-            iconName = 'production-quantity-limits';
-          } else if (route.name === 'Profile') {
+          if (route.name === 'Profile') {
             iconName = 'person';
-          }
-          return <MaterialIcons name={iconName} size={size} color={color} />;
+          } else if (route.name === 'Menu') {
+            iconName = 'menu';
+          } else if (route.name === 'Home') {
+            iconName = 'home';
+          } else if (route.name === 'Cart') {
+            iconName = 'shopping-cart';
+          } else if (route.name === 'Dashboard') {
+            iconName = 'apps';
+          } 
+          return <MaterialIcons name={iconName} size={28} color={color} />;
         },
       })}
     >
       
-      <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Home' }} />
-      <Tab.Screen name="Product" component={HomeScreen} options={{ title: 'Products' }} />
-      <Tab.Screen name="Profile" component={HomeScreen} options={{ title: 'Profile' }} />
+      <Tab.Screen name="Profile" component={ProfileScreen} options={{ headerShown: false }} />
+      <Tab.Screen name="Dashboard" component={DashboardScreen} options={{ headerShown: false }} />
+      <Tab.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
+      <Tab.Screen name="Cart" component={CartScreen} options={{ headerShown: false }} /> 
+      <Tab.Screen name="Menu" component={HomeScreen} options={{ headerShown: false }} />
     </Tab.Navigator>
     
   );

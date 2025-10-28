@@ -6,7 +6,7 @@ const Stack = createNativeStackNavigator();
 const Mainstacknavigation = () => {
   return (
     <Stack.Navigator>
-       <Stack.Screen name="BottomTabnavigation" component={BottomTabnavigation} />
+       <Stack.Screen name="BottomTabnavigation" component={BottomTabnavigation} options={{ headerShown: false }}/>
     </Stack.Navigator>
   )
 }

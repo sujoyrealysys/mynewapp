@@ -1,9 +1,9 @@
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import CustomDrawer from './CustomDrawer';
+//import CustomDrawer from './CustomDrawer';
 import Mainstacknavigation from './Mainstacknavigation';
 //import CustomDrawer from './CustomDrawer';
 //import useAuthStore from '../../store/authStore';
-
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 const RootNavigation = () => {
   const Drawer = createDrawerNavigator();
   //const { currentPanel, initialized } = useAuthStore();
@@ -14,14 +14,23 @@ const RootNavigation = () => {
   } */
 
   return (
-    <Drawer.Navigator  initialRouteName="MainScreen"
+    <Drawer.Navigator
       screenOptions={{
-        headerShown: true,          // show or hide top bar
-        drawerType: 'front',        // 'front' | 'back' | 'slide'
-        swipeEdgeWidth: 80,         // how far from edge user must swipe
-      }}
+          headerStyle: { backgroundColor: '#4A90E2' },  // Header background color
+          headerTintColor: '#fff',                      // Header text/icon color
+          drawerStyle: {
+            backgroundColor: '#4a66b9ff',                 // Drawer background
+            width: 350,
+          },
+          drawerActiveTintColor: '#dae0e7ff',             // Active label/icon color
+          drawerInactiveTintColor: '#ccc',              // Inactive label/icon color
+          drawerLabelStyle: {
+            fontSize: 16,
+            fontWeight: '600',
+          }, 
+        }}
     >
-      <Drawer.Screen  name="MainScreen"  component={Mainstacknavigation} options={{ headerShown: true }} />
+ <Drawer.Screen  name="MainScreen"  component={Mainstacknavigation} options={{ headerShown: true }} />     
     </Drawer.Navigator>
   );
 };
