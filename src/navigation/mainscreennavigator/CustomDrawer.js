@@ -9,12 +9,13 @@ const CustomDrawer = (props) => {
     <View style={{ flex: 1 }}>
       {/* Top section with profile + close button */}
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.closeBtn}
-          onPress={() => props.navigation.getParent()?.closeDrawer()}
-        >
-          <MaterialIcons name="close" size={25} color="#fff" />
-        </TouchableOpacity>
+        <View style={styles.headerRow}>
+          <TouchableOpacity
+            onPress={() => props.navigation.closeDrawer()}
+          >
+            <MaterialIcons name="close" size={28} color="#fff" />
+          </TouchableOpacity>
+        </View>
         <View style={styles.profileSection}>
           <View style={styles.profileCircle}>
             <Image
@@ -41,16 +42,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderBottomRightRadius: 30,
   },
-  closeBtn: {
-    position: 'absolute',
-    top: 15,
-    right: 15, 
-     
-  },
+    headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 15,
+  }, 
   profileSection: {
     alignItems: 'center',
     flexDirection: 'row',  
-    marginTop: 80,
+    marginTop: 50,
   justifyContent: 'flex-start', // optional: aligns content to the left
   paddingHorizontal: 20,
   },
@@ -68,13 +70,13 @@ const styles = StyleSheet.create({
    marginRight: 25,
 },
   profileImage: {
-    width: 80,
-    height: 80,
-    borderRadius: 60, 
+    width: 60,
+    height: 60,
+    borderRadius: 30, 
   },
   profileName: {
     color: '#fff',
-    fontSize: 18,
+    fontSize: 20,
    // marginTop: 10,
     fontWeight: '700', 
   },
